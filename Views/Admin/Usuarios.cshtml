@@ -1,0 +1,26 @@
+@model IEnumerable<InstitutoTecnico.Models.Usuario>
+@{ ViewData["Title"] = "Usuarios"; Layout = "_AdminLayout"; }
+
+<h2 class="text-it-green"><i class="bi bi-person-badge"></i> Usuarios del Sistema</h2>
+<div class="card p-3 mt-3">
+    <table class="table table-hover">
+        <thead><tr><th>ID</th><th>Nombre</th><th>Usuario</th><th>Correo</th><th>Rol</th><th>Fecha</th><th class="text-center">Acción</th></tr></thead>
+        <tbody>
+        @foreach (var u in Model)
+        {
+            <tr>
+                <td>@u.Id</td>
+                <td>@u.Nombre @u.Apellido</td>
+                <td><code>@u.Username</code></td>
+                <td>@u.Correo</td>
+                <td>@if (u.Rol == "Administrador") { <span class="badge bg-success">@u.Rol</span> } else { <span class="badge bg-secondary">@u.Rol</span> }</td>
+                <td>@u.FechaRegistro.ToString("dd/MM/yyyy")</td>
+                <td class="text-center">
+                    @if (u.Rol != "Administrador") { <a href="/Admin/EliminarUsuario/@u.Id" data-confirm="¿Eliminar?" class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></a> }
+                    else { <span class="text-muted small">No eliminable</span> }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

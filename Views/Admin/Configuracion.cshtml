@@ -1,0 +1,70 @@
+@model InstitutoTecnico.Models.Configuracion
+@{ ViewData["Title"] = "Configuración"; Layout = "_AdminLayout"; }
+
+<h2 class="text-it-green"><i class="bi bi-sliders"></i> Configuración del Sitio</h2>
+<div class="card p-4 mt-3">
+    <form asp-action="Configuracion" method="post">
+        <input type="hidden" asp-for="Id" />
+        <h5 class="text-it-green border-bottom pb-2"><i class="bi bi-info-circle"></i> Información Institucional</h5>
+        <div class="row g-3 mt-1">
+            <div class="col-md-6">
+                <label class="form-label fw-bold">Historia</label>
+                <textarea asp-for="Historia" class="form-control" rows="4"></textarea>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-bold">Misión</label>
+                <textarea asp-for="Mision" class="form-control" rows="4"></textarea>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-bold">Visión</label>
+                <textarea asp-for="Vision" class="form-control" rows="4"></textarea>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-bold">Objetivos</label>
+                <textarea asp-for="Objetivos" class="form-control" rows="4"></textarea>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-bold">Valores</label>
+                <textarea asp-for="Valores" class="form-control" rows="3"></textarea>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-bold">Autoridades</label>
+                <textarea asp-for="Autoridades" class="form-control" rows="3"></textarea>
+            </div>
+        </div>
+
+        <h5 class="text-it-green border-bottom pb-2 mt-4"><i class="bi bi-telephone"></i> Contacto</h5>
+        <div class="row g-3 mt-1">
+            <div class="col-md-6">
+                <label class="form-label fw-bold">Dirección</label>
+                <input asp-for="Direccion" class="form-control" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-bold">Teléfono</label>
+                <input asp-for="Telefono" class="form-control" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-bold">Correo</label>
+                <input asp-for="Correo" type="email" class="form-control" />
+            </div>
+            <div class="col-12">
+                <label class="form-label fw-bold">URL Google Maps (iframe)</label>
+                <input asp-for="UrlMapa" class="form-control" />
+            </div>
+        </div>
+
+        <h5 class="text-it-green border-bottom pb-2 mt-4"><i class="bi bi-image"></i> Imágenes</h5>
+        <div class="row g-3 mt-1">
+            <div class="col-md-6">
+                <label class="form-label fw-bold">Imagen Banner (URL)</label>
+                <input asp-for="ImagenBanner" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-bold">Imagen Nosotros (URL)</label>
+                <input asp-for="ImagenNosotros" class="form-control" />
+            </div>
+        </div>
+
+        <div class="mt-4"><button type="submit" class="btn btn-primary btn-lg"><i class="bi bi-save"></i> Guardar Cambios</button></div>
+    </form>
+</div>

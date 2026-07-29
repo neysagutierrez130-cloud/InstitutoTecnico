@@ -1,0 +1,47 @@
+@model InstitutoTecnico.Models.Pago
+@{ ViewData["Title"] = "Editar Pago"; Layout = "_AdminLayout";
+   var ests = ViewBag.Estudiantes as List<InstitutoTecnico.Models.Estudiante> ?? new(); }
+
+<nav><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/Admin">Dashboard</a></li><li class="breadcrumb-item"><a href="/Admin/Pagos">Pagos</a></li><li class="breadcrumb-item active">@(Model.Id == 0 ? "Nuevo" : "Editar")</li></ol></nav>
+
+<div class="card p-4">
+    <h3 class="text-it-green"><i class="bi bi-cash"></i> @(Model.Id == 0 ? "Registrar Pago" : "Editar Pago")</h3>
+    <form asp-action="@(Model.Id == 0 ? "CrearPago" : "EditarPago")" method="post">
+        <input type="hidden" asp-for="Id" />
+        <div class="row g-3 mt-2">
+            <div class="col-md-6">
+                <label class="form-label fw-bold">Estudiante</label>
+                <select asp-for="EstudianteId" class="form-select" required>
+                    <option value="">Seleccionar...</option>
+                    @foreach (var e in ests) { <option value="@e.Id">@e.Nombres @e.Apellidos - @e.CI</option> }
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-bold">Concepto</label>
+                <input asp-for="Concepto" class="form-control" required />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-bold">Monto (Bs.)</label>
+                <input asp-for="Monto" type="number" step="0.01" class="form-control" required />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-bold">Fecha</label>
+                <input asp-for="Fecha" type="datetime-local" class="form-control" required />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-bold">Estado</label>
+                <select asp-for="Estado" class="form-select" required>
+                    <option value="Pendiente">Pendiente</option>
+                    <option value="Pagado">Pagado</option>
+                    <option value="Rechazado">Rechazado</option>
+                </select>
+            </div>
+            <div class="col-12">
+                <label class="form-label fw-bold">Comprobante (URL o descripción)</label>
+                <input asp-for="Comprobante" class="form-control" />
+            </div>
+        </div>
+        <div class="mt-4"><button type="submit" class="btn btn-primary btn-lg"><i class="bi bi-save"></i> Guardar</button>
+        <a href="/Admin/Pagos" class="btn btn-secondary btn-lg">Cancelar</a></div>
+    </form>
+</div>

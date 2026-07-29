@@ -1,0 +1,26 @@
+@{
+    Layout = "_Layout";
+}
+<div class="container-fluid">
+    <div class="row">
+        <aside class="col-md-3 col-lg-2 admin-sidebar">
+            <h6><i class="bi bi-gear"></i> Panel Admin</h6>
+            <nav class="nav flex-column">
+                <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")" href="/Admin">
+                    <i class="bi bi-speedometer2"></i> Dashboard
+                </a>
+                <a class="nav-link" href="/Admin/Estudiantes"><i class="bi bi-people"></i> Estudiantes</a>
+                <a class="nav-link" href="/Admin/Carreras"><i class="bi bi-mortarboard"></i> Carreras</a>
+                <a class="nav-link" href="/Admin/Pagos"><i class="bi bi-cash"></i> Pagos</a>
+                <a class="nav-link" href="/Admin/Noticias"><i class="bi bi-newspaper"></i> Noticias</a>
+                <a class="nav-link" href="/Admin/Contactos"><i class="bi bi-envelope"></i> Mensajes</a>
+                <a class="nav-link" href="/Admin/Usuarios"><i class="bi bi-person-badge"></i> Usuarios</a>
+                <a class="nav-link" href="/Admin/Reportes"><i class="bi bi-file-earmark-text"></i> Reportes</a>
+                <a class="nav-link" href="/Admin/Configuracion"><i class="bi bi-sliders"></i> Configuración</a>
+            </nav>
+        </aside>
+        <main class="col-md-9 col-lg-10 py-4 px-4">
+            @RenderBody()
+        </main>
+    </div>
+</div>

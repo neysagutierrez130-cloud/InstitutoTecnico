@@ -1,0 +1,25 @@
+@model IEnumerable<InstitutoTecnico.Models.Noticia>
+@{ ViewData["Title"] = "Noticias"; Layout = "_AdminLayout"; }
+
+<div class="d-flex justify-content-between mb-3">
+    <h2 class="text-it-green"><i class="bi bi-newspaper"></i> Noticias y Comunicados</h2>
+    <a href="/Admin/CrearNoticia" class="btn btn-primary"><i class="bi bi-plus-circle"></i> Publicar</a>
+</div>
+
+<div class="row g-3">
+    @foreach (var n in Model)
+    {
+        <div class="col-md-6 col-lg-4">
+            <div class="card p-3 h-100 notice-card">
+                <span class="badge bg-success mb-2">@n.Categoria</span>
+                <small class="text-muted"><i class="bi bi-calendar"></i> @n.Fecha.ToString("dd/MM/yyyy")</small>
+                <h5 class="mt-2 text-it-green">@n.Titulo</h5>
+                <p class="small">@(n.Contenido.Length > 100 ? n.Contenido.Substring(0, 100) + "..." : n.Contenido)</p>
+                <div class="d-flex gap-2 mt-auto">
+                    <a href="/Admin/EditarNoticia/@n.Id" class="btn btn-sm btn-primary"><i class="bi bi-pencil"></i></a>
+                    <a href="/Admin/EliminarNoticia/@n.Id" data-confirm="¿Eliminar noticia?" class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

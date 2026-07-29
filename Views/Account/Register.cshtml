@@ -1,0 +1,92 @@
+@model InstitutoTecnico.ViewModels.RegistroVM
+@{ ViewData["Title"] = "Registro de Estudiante"; Layout = "_Layout";
+   var carreras = ViewBag.Carreras as List<InstitutoTecnico.Models.Carrera> ?? new();
+}
+
+<section class="hero-banner text-center" style="padding:60px 0;">
+    <div class="container">
+        <h1 class="display-5">Registro de Estudiantes</h1>
+        <p class="lead">Complete el formulario · Entrada al Instituto TOTALMENTE GRATUITA</p>
+        <span class="badge bg-warning text-dark fs-6 px-3 py-2"><i class="bi bi-gift-fill"></i> 100% GRATIS</span>
+    </div>
+</section>
+
+<section class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card p-4">
+                <form asp-action="Register" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                    <h4 class="text-it-green border-bottom pb-2 mb-3"><i class="bi bi-person-vcard"></i> Datos Personales</h4>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">CI *</label>
+                            <input asp-for="CI" class="form-control" required maxlength="20" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Nombres *</label>
+                            <input asp-for="Nombres" class="form-control" required maxlength="80" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Apellidos *</label>
+                            <input asp-for="Apellidos" class="form-control" required maxlength="80" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Fecha de Nacimiento *</label>
+                            <input asp-for="FechaNacimiento" type="date" class="form-control" required />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Sexo *</label>
+                            <select asp-for="Sexo" class="form-select" required>
+                                <option value="">Seleccionar...</option>
+                                <option value="Masculino">Masculino</option>
+                                <option value="Femenino">Femenino</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Teléfono *</label>
+                            <input asp-for="Telefono" class="form-control" required maxlength="20" />
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label fw-bold">Dirección *</label>
+                            <input asp-for="Direccion" class="form-control" required maxlength="200" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Carrera *</label>
+                            <select asp-for="CarreraId" class="form-select" required>
+                                <option value="">Seleccionar carrera...</option>
+                                @foreach (var c in carreras)
+                                {
+                                    <option value="@c.Id">@c.Nombre (@c.TituloOtorgado)</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+
+                    <h4 class="text-it-green border-bottom pb-2 mt-4 mb-3"><i class="bi bi-person-badge"></i> Datos de Cuenta</h4>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Correo electrónico *</label>
+                            <input asp-for="Correo" type="email" class="form-control" required />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">Usuario *</label>
+                            <input asp-for="Username" class="form-control" required minlength="4" maxlength="40" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">Contraseña *</label>
+                            <input asp-for="Password" type="password" class="form-control" required minlength="6" />
+                            <small class="text-muted">Mínimo 6 caracteres</small>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                        <div class="text-muted small"><i class="bi bi-info-circle"></i> La inscripción es gratuita y sin compromiso de pago.</div>
+                        <button type="submit" class="btn btn-primary btn-lg px-5 fw-bold"><i class="bi bi-check-circle"></i> Registrarme</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

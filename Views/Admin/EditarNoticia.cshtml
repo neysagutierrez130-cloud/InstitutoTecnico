@@ -1,0 +1,36 @@
+@model InstitutoTecnico.Models.Noticia
+@{ ViewData["Title"] = "Editar Noticia"; Layout = "_AdminLayout"; }
+
+<nav><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/Admin">Dashboard</a></li><li class="breadcrumb-item"><a href="/Admin/Noticias">Noticias</a></li><li class="breadcrumb-item active">@(Model.Id == 0 ? "Nueva" : "Editar")</li></ol></nav>
+
+<div class="card p-4">
+    <h3 class="text-it-green"><i class="bi bi-newspaper"></i> @(Model.Id == 0 ? "Publicar Noticia" : "Editar Noticia")</h3>
+    <form asp-action="@(Model.Id == 0 ? "CrearNoticia" : "EditarNoticia")" method="post">
+        <input type="hidden" asp-for="Id" />
+        <div class="row g-3 mt-2">
+            <div class="col-md-9">
+                <label class="form-label fw-bold">Título</label>
+                <input asp-for="Titulo" class="form-control form-control-lg" required />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-bold">Categoría</label>
+                <select asp-for="Categoria" class="form-select" required>
+                    <option value="Aviso">Aviso</option>
+                    <option value="Convocatoria">Convocatoria</option>
+                    <option value="Evento">Evento</option>
+                    <option value="Comunicado">Comunicado</option>
+                </select>
+            </div>
+            <div class="col-12">
+                <label class="form-label fw-bold">Contenido</label>
+                <textarea asp-for="Contenido" class="form-control" rows="6" required></textarea>
+            </div>
+            <div class="col-12">
+                <label class="form-label fw-bold">Imagen (URL)</label>
+                <input asp-for="Imagen" class="form-control" />
+            </div>
+        </div>
+        <div class="mt-4"><button type="submit" class="btn btn-primary btn-lg"><i class="bi bi-save"></i> Guardar</button>
+        <a href="/Admin/Noticias" class="btn btn-secondary btn-lg">Cancelar</a></div>
+    </form>
+</div>

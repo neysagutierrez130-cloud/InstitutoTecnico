@@ -1,0 +1,17 @@
+@model IEnumerable<InstitutoTecnico.Models.Contacto>
+@{ ViewData["Title"] = "Mensajes"; Layout = "_AdminLayout"; }
+
+<h2 class="text-it-green"><i class="bi bi-envelope-fill"></i> Mensajes de Contacto</h2>
+<div class="row g-3 mt-3">
+    @foreach (var c in Model)
+    {
+        <div class="col-md-6">
+            <div class="card p-3">
+                <div class="d-flex justify-content-between"><h5>@c.Asunto</h5><small class="text-muted">@c.Fecha.ToString("dd/MM/yyyy HH:mm")</small></div>
+                <p class="mb-1"><strong>@c.Nombre</strong> · <a href="mailto:@c.Correo">@c.Correo</a></p>
+                <p>@c.Mensaje</p>
+                <a href="/Admin/EliminarContacto/@c.Id" data-confirm="¿Eliminar mensaje?" class="btn btn-sm btn-danger"><i class="bi bi-trash"></i> Eliminar</a>
+            </div>
+        </div>
+    }
+</div>

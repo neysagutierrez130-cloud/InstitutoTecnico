@@ -1,0 +1,26 @@
+@model IEnumerable<InstitutoTecnico.Models.Carrera>
+@{ ViewData["Title"] = "Carreras"; Layout = "_AdminLayout"; }
+
+<div class="d-flex justify-content-between mb-3">
+    <h2 class="text-it-green"><i class="bi bi-mortarboard-fill"></i> Carreras</h2>
+    <a href="/Admin/CrearCarrera" class="btn btn-primary"><i class="bi bi-plus-circle"></i> Nueva Carrera</a>
+</div>
+
+<div class="row g-3">
+    @foreach (var c in Model)
+    {
+        <div class="col-md-6">
+            <div class="card p-4">
+                <h4 class="text-it-green">@c.Nombre</h4>
+                <p class="small">@c.Descripcion</p>
+                <p><strong>Duración:</strong> @c.Duracion · <strong>Carga horaria:</strong> @c.CargaHoraria Hrs.</p>
+                <p><strong>Título:</strong> @c.TituloOtorgado</p>
+                <p><strong>Materias:</strong> <span class="badge bg-success">@c.Materias.Count</span></p>
+                <div class="d-flex gap-2">
+                    <a href="/Admin/EditarCarrera/@c.Id" class="btn btn-sm btn-primary"><i class="bi bi-pencil"></i> Editar</a>
+                    <a href="/Admin/EliminarCarrera/@c.Id" data-confirm="¿Eliminar esta carrera?" class="btn btn-sm btn-danger"><i class="bi bi-trash"></i> Eliminar</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

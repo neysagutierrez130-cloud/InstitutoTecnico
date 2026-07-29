@@ -1,0 +1,59 @@
+@model List<InstitutoTecnico.Models.Noticia>
+@{
+    ViewData["Title"] = "Noticias";
+}
+
+<section class="hero-banner text-center" style="padding:80px 0;">
+    <div class="container">
+        <h1>Noticias y Comunicados</h1>
+        <p class="lead">Mantente informado de las novedades del instituto</p>
+    </div>
+</section>
+
+<section class="container my-5">
+    <h2 class="section-title">Todas las publicaciones</h2>
+
+    <ul class="nav nav-pills mb-4">
+        <li class="nav-item"><a class="nav-link active" href="#" data-filter="all">Todas</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-filter="Aviso">Avisos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-filter="Convocatoria">Convocatorias</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-filter="Evento">Eventos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-filter="Comunicado">Comunicados</a></li>
+    </ul>
+
+    <div class="row g-4" id="noticiasContainer">
+        @foreach (var n in Model)
+        {
+            <div class="col-md-6 col-lg-4 noticia-item" data-cat="@n.Categoria">
+                <div class="card p-4 h-100 notice-card">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <span class="badge bg-success">@n.Categoria</span>
+                        <small class="text-muted"><i class="bi bi-calendar"></i> @n.Fecha.ToString("dd/MM/yyyy")</small>
+                    </div>
+                    <h5 class="text-it-green">@n.Titulo</h5>
+                    <p class="flex-grow-1">@n.Contenido</p>
+                    @if (!string.IsNullOrEmpty(n.Imagen))
+                    {
+                        <img src="@n.Imagen" alt="@n.Titulo" class="img-fluid rounded mt-2" />
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+@section Scripts {
+<script>
+document.querySelectorAll('[data-filter]').forEach(a => {
+    a.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelectorAll('[data-filter]').forEach(x => x.classList.remove('active'));
+        a.classList.add('active');
+        const f = a.getAttribute('data-filter');
+        document.querySelectorAll('.noticia-item').forEach(item => {
+            item.style.display = (f === 'all' || item.dataset.cat === f) ? '' : 'none';
+        });
+    });
+});
+</script>
+}

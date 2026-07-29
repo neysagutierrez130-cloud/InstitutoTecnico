@@ -1,0 +1,84 @@
+@model List<InstitutoTecnico.Models.Carrera>
+@{
+    ViewData["Title"] = "Carreras";
+}
+
+<section class="hero-banner text-center" style="padding:80px 0;">
+    <div class="container">
+        <h1>Nuestras Carreras</h1>
+        <p class="lead">2 carreras técnicas · 3 años · Modalidad anual · 3600 horas</p>
+        <span class="badge bg-warning text-dark fs-6 px-3 py-2"><i class="bi bi-gift-fill"></i> ENTRADA GRATUITA</span>
+    </div>
+</section>
+
+<section class="container my-5">
+    @foreach (var c in Model)
+    {
+        <div class="card p-4 mb-5" id="@c.Nombre.Replace(" ","-")-detalle">
+            <div class="row g-4">
+                <div class="col-md-12">
+                    <h2 class="text-it-green"><i class="bi bi-mortarboard-fill"></i> @c.Nombre</h2>
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-3"><strong><i class="bi bi-tag"></i> Área:</strong><br/>@c.AreaFormacion</div>
+                        <div class="col-md-3"><strong><i class="bi bi-clock"></i> Duración:</strong><br/>@c.Duracion</div>
+                        <div class="col-md-3"><strong><i class="bi bi-hourglass-split"></i> Carga horaria:</strong><br/>@c.CargaHoraria Hrs.</div>
+                        <div class="col-md-3"><strong><i class="bi bi-trophy"></i> Título:</strong><br/>@c.TituloOtorgado</div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <h4 class="text-it-green mt-3">Descripción</h4>
+                    <p>@c.Descripcion</p>
+                </div>
+                <div class="col-md-6">
+                    <h4 class="text-it-green"><i class="bi bi-person-badge"></i> Perfil Profesional</h4>
+                    <p>@c.PerfilProfesional</p>
+                </div>
+                <div class="col-md-6">
+                    <h4 class="text-it-green"><i class="bi bi-briefcase"></i> Campo Laboral</h4>
+                    <p>@c.CampoLaboral</p>
+                </div>
+
+                <div class="col-12">
+                    <h4 class="text-it-green mt-3"><i class="bi bi-list-ol"></i> Plan de Estudios</h4>
+                    @{
+                        var matsPorAnio = c.Materias.GroupBy(m => m.Anio).OrderBy(g => g.Key).ToList();
+                    }
+                    <div class="row g-3 mt-2">
+                        @foreach (var grupo in matsPorAnio)
+                        {
+                            <div class="col-md-4">
+                                <div class="curriculum-table">
+                                    <div class="year-header"><i class="bi bi-calendar"></i> @grupo.Key.ToString()° Año</div>
+                                    <table class="table mb-0">
+                                        <thead><tr><th>Código</th><th>Asignatura</th><th class="text-center">Hrs.</th></tr></thead>
+                                        <tbody>
+                                            @foreach (var m in grupo.OrderBy(x => x.Codigo))
+                                            {
+                                                <tr>
+                                                    <td><small><code>@m.Codigo</code></small></td>
+                                                    <td>
+                                                        <strong>@m.Nombre</strong>
+                                                        @if (!string.IsNullOrEmpty(m.PrerequisitoCodigo))
+                                                        {
+                                                            <br /><small class="text-muted">Prereq: <code>@m.PrerequisitoCodigo</code></small>
+                                                        }
+                                                    </td>
+                                                    <td class="text-center"><span class="badge bg-success">@m.Horas</span></td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="col-12 mt-3 d-flex gap-2 flex-wrap">
+                    <a href="/Account/Register" class="btn btn-primary btn-lg"><i class="bi bi-pencil-square"></i> Inscríbete a esta carrera</a>
+                    <a href="/Home/Admisiones" class="btn btn-outline-primary btn-lg"><i class="bi bi-info-circle"></i> Ver requisitos</a>
+                </div>
+            </div>
+        </div>
+    }
+</section>

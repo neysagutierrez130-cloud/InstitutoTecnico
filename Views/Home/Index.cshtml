@@ -1,0 +1,126 @@
+@model InstitutoTecnico.Models.Configuracion
+@{
+    ViewData["Title"] = "Inicio";
+    var noticias = ViewBag.Noticias as List<InstitutoTecnico.Models.Noticia> ?? new();
+    var carreras = ViewBag.Carreras as List<InstitutoTecnico.Models.Carrera> ?? new();
+}
+
+<section class="hero-banner text-center">
+    <div class="container">
+        <span class="badge bg-warning text-dark fs-6 px-3 py-2 mb-3"><i class="bi bi-gift-fill"></i> ENTRADA GRATUITA</span>
+        <h1>Instituto Tecnológico "2 de Agosto"</h1>
+        <p class="lead mb-4">Educación Superior Pública en Iscayachi, Tarija · Formación Técnica Agropecuaria y Ambiental</p>
+        <div class="d-flex flex-wrap gap-3 justify-content-center mb-4">
+            <span class="badge bg-light text-success fs-6 px-4 py-2"><i class="bi bi-award"></i> Técnico Superior</span>
+            <span class="badge bg-light text-success fs-6 px-4 py-2"><i class="bi bi-calendar3"></i> 3 años</span>
+            <span class="badge bg-light text-success fs-6 px-4 py-2"><i class="bi bi-cash-coin"></i> Sin costo de admisión</span>
+        </div>
+        <div class="d-flex flex-wrap gap-3 justify-content-center">
+            <a href="/Account/Register" class="btn btn-light btn-lg fw-bold px-4"><i class="bi bi-pencil-square"></i> Inscríbete Ahora</a>
+            <a href="/Home/Carreras" class="btn btn-outline-light btn-lg px-4"><i class="bi bi-search"></i> Ver Carreras</a>
+        </div>
+    </div>
+</section>
+
+<section class="container my-5">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card p-4 h-100 text-center">
+                <i class="bi bi-clock-history display-3 text-it-green"></i>
+                <h4 class="mt-3 text-it-green">Nuestra Historia</h4>
+                <p>@(Model?.Historia ?? "Instituto fundado con tradición educativa.")</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card p-4 h-100 text-center">
+                <i class="bi bi-bullseye display-3 text-it-green"></i>
+                <h4 class="mt-3 text-it-green">Misión</h4>
+                <p>@(Model?.Mision ?? "Formar técnicos competentes.")</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card p-4 h-100 text-center">
+                <i class="bi bi-eye display-3 text-it-green"></i>
+                <h4 class="mt-3 text-it-green">Visión</h4>
+                <p>@(Model?.Vision ?? "Ser líderes en educación técnica.")</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+@if (carreras.Any())
+{
+    <section class="bg-white py-5">
+        <div class="container">
+            <h2 class="section-title center text-center">Nuestras Carreras</h2>
+            <div class="row g-4 mt-3">
+                @foreach (var c in carreras)
+                {
+                    <div class="col-md-6">
+                        <div class="card p-4 h-100" id="@c.Nombre.Replace(" ","-")">
+                            <h3 class="text-it-green"><i class="bi bi-mortarboard-fill"></i> @c.Nombre</h3>
+                            <p>@c.Descripcion</p>
+                            <ul class="list-unstyled">
+                                <li><i class="bi bi-clock text-it-green"></i> <strong>Duración:</strong> @c.Duracion</li>
+                                <li><i class="bi bi-hourglass-split text-it-green"></i> <strong>Carga horaria:</strong> @c.CargaHoraria Hrs.</li>
+                                <li><i class="bi bi-trophy text-it-green"></i> <strong>Título:</strong> @c.TituloOtorgado</li>
+                                <li><i class="bi bi-tag text-it-green"></i> <strong>Área:</strong> @c.AreaFormacion</li>
+                            </ul>
+                            <a href="/Home/Carreras#@c.Nombre.Replace(" ","-")-detalle" class="btn btn-primary mt-auto"><i class="bi bi-arrow-right"></i> Ver detalles completos</a>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<section class="container my-5">
+    <h2 class="section-title">Información del Instituto</h2>
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card p-4 h-100">
+                <h4 class="text-it-green"><i class="bi bi-flag-fill"></i> Objetivos Institucionales</h4>
+                <p>@(Model?.Objetivos ?? "Brindar formación técnica de calidad, promover la investigación y el emprendimiento.")</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card p-4 h-100">
+                <h4 class="text-it-green"><i class="bi bi-stars"></i> Valores Institucionales</h4>
+                <p>@(Model?.Valores ?? "Responsabilidad, honestidad, compromiso, innovación, respeto.")</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="bg-it-green text-white py-5">
+    <div class="container text-center">
+        <h2><i class="bi bi-megaphone-fill"></i> ¡Admisión Abierta!</h2>
+        <p class="lead">Inscripciones abiertas · La entrada es TOTALMENTE GRATUITA · 2 carreras técnicas</p>
+        <a href="/Account/Register" class="btn btn-light btn-lg fw-bold me-2"><i class="bi bi-pencil-square"></i> Inscríbete</a>
+        <a href="/Home/Admisiones" class="btn btn-outline-light btn-lg"><i class="bi bi-info-circle"></i> Requisitos</a>
+    </div>
+</section>
+
+@if (noticias.Any())
+{
+    <section class="container my-5">
+        <h2 class="section-title">Últimas Noticias</h2>
+        <div class="row g-4 mt-3">
+            @foreach (var n in noticias)
+            {
+                <div class="col-md-4">
+                    <div class="card p-4 h-100 notice-card">
+                        <span class="badge bg-success mb-2">@n.Categoria</span>
+                        <small class="text-muted"><i class="bi bi-calendar"></i> @n.Fecha.ToString("dd/MM/yyyy")</small>
+                        <h5 class="mt-2 text-it-green">@n.Titulo</h5>
+                        <p>@((n.Contenido.Length > 120 ? n.Contenido.Substring(0, 120) + "..." : n.Contenido))</p>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="text-center mt-4">
+            <a href="/Home/Noticias" class="btn btn-outline-primary">Ver todas las noticias <i class="bi bi-arrow-right"></i></a>
+        </div>
+    </section>
+}

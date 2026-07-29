@@ -1,0 +1,43 @@
+@model IEnumerable<InstitutoTecnico.Models.Estudiante>
+@{ ViewData["Title"] = "Estudiantes"; Layout = "_AdminLayout"; }
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="text-it-green"><i class="bi bi-people-fill"></i> Gestión de Estudiantes</h2>
+    <div>
+        <a href="/Admin/ExportarEstudiantesExcel" class="btn btn-success me-1"><i class="bi bi-file-earmark-excel"></i> Excel</a>
+        <a href="/Admin" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Volver</a>
+    </div>
+</div>
+
+<div class="card p-3">
+    <form method="get" class="mb-3">
+        <input type="text" name="buscar" value="@Context.Request.Query["buscar"]" class="form-control form-control-lg" placeholder="Buscar por nombre, apellido o CI..." />
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead><tr><th>ID</th><th>CI</th><th>Nombres</th><th>Apellidos</th><th>Email</th><th>Carrera</th><th>Estado</th><th class="text-center">Acciones</th></tr></thead>
+            <tbody>
+            @foreach (var e in Model)
+            {
+                <tr>
+                    <td>@e.Id</td>
+                    <td><code>@e.CI</code></td>
+                    <td>@e.Nombres</td>
+                    <td>@e.Apellidos</td>
+                    <td>@e.Usuario?.Correo</td>
+                    <td><span class="badge bg-success">@e.Carrera?.Nombre</span></td>
+                    <td>
+                        @if (e.InscripcionAprobada) { <span class="badge bg-success">Aprobado</span> }
+                        else { <span class="badge bg-warning text-dark">Pendiente</span> }
+                    </td>
+                    <td class="text-center">
+                        <a href="/Admin/EditarEstudiante/@e.Id" class="btn btn-sm btn-primary"><i class="bi bi-pencil"></i></a>
+                        <a href="/Admin/EliminarEstudiante/@e.Id" data-confirm="¿Eliminar este estudiante?" class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

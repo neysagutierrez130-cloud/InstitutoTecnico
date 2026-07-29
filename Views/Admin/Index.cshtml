@@ -1,0 +1,154 @@
+@model InstitutoTecnico.ViewModels.AdminDashboardVM
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "_AdminLayout";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="text-it-green mb-1"><i class="bi bi-speedometer2"></i> Panel de Administración</h1>
+        <p class="text-muted mb-0">Resumen general del sistema</p>
+    </div>
+    <a href="/Admin/Reportes" class="btn btn-primary"><i class="bi bi-file-earmark-text"></i> Ver Reportes</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6 col-lg-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-label">Estudiantes</div>
+                    <div class="stat-value">@Model.TotalEstudiantes</div>
+                </div>
+                <i class="bi bi-people-fill stat-icon"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-label">Aprobados</div>
+                    <div class="stat-value">@Model.InscripcionesAprobadas</div>
+                </div>
+                <i class="bi bi-check-circle-fill stat-icon"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-label">Pendientes</div>
+                    <div class="stat-value">@Model.InscripcionesPendientes</div>
+                </div>
+                <i class="bi bi-hourglass-split stat-icon"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-label">Pagos</div>
+                    <div class="stat-value">Bs. @Model.IngresoTotal.ToString("N0")</div>
+                </div>
+                <i class="bi bi-cash-coin stat-icon"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-lg-7">
+        <div class="card p-3 mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="text-it-green mb-0"><i class="bi bi-search"></i> Buscar Estudiante</h5>
+                <a href="/Admin/Estudiantes" class="btn btn-sm btn-outline-primary">Ver todos</a>
+            </div>
+            <input id="searchEstudiantes" type="search" class="form-control form-control-lg" placeholder="Buscar por nombre, apellido o CI..." />
+            <div class="table-responsive mt-3">
+                <table class="table table-hover align-middle">
+                    <thead><tr><th>CI</th><th>Nombre</th><th>Carrera</th><th>Estado</th><th>Acciones</th></tr></thead>
+                    <tbody>
+                    @foreach (var e in Model.Estudiantes)
+                    {
+                        <tr>
+                            <td><code>@e.CI</code></td>
+                            <td>@e.Nombres @e.Apellidos</td>
+                            <td><span class="badge bg-success">@e.Carrera?.Nombre</span></td>
+                            <td>
+                                @if (e.InscripcionAprobada)
+                                {
+                                    <span class="badge bg-success"><i class="bi bi-check"></i> Aprobado</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark"><i class="bi bi-clock"></i> Pendiente</span>
+                                }
+                            </td>
+                            <td>
+                                @if (!e.InscripcionAprobada)
+                                {
+                                    <form asp-action="Aprobar" asp-route-id="@e.Id" method="post" class="d-inline">
+                                        <button class="btn btn-sm btn-success"><i class="bi bi-check"></i></button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <form asp-action="Rechazar" asp-route-id="@e.Id" method="post" class="d-inline">
+                                        <button class="btn btn-sm btn-warning"><i class="bi bi-x"></i></button>
+                                    </form>
+                                }
+                                <a href="/Admin/EditarEstudiante/@e.Id" class="btn btn-sm btn-primary"><i class="bi bi-pencil"></i></a>
+                                <a href="/Admin/EliminarEstudiante/@e.Id" data-confirm="¿Eliminar este estudiante?" class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></a>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card p-3 mb-3">
+            <h5 class="text-it-green"><i class="bi bi-bar-chart"></i> Estudiantes por Carrera</h5>
+            @if (Model.EstudiantesPorCarrera.Any())
+            {
+                <ul class="list-group list-group-flush">
+                    @foreach (var kv in Model.EstudiantesPorCarrera)
+                    {
+                        var total = Model.EstudiantesPorCarrera.Values.Sum();
+                        var pct = total > 0 ? (kv.Value * 100 / total) : 0;
+                        <li class="list-group-item">
+                            <div class="d-flex justify-content-between"><span>@kv.Key</span><strong>@kv.Value</strong></div>
+                            <div class="progress" style="height:8px"><div class="progress-bar bg-success" style="width:@pct%"></div></div>
+                        </li>
+                    }
+                </ul>
+            }
+            else { <p class="text-muted">Sin datos.</p> }
+        </div>
+        <div class="card p-3">
+            <h5 class="text-it-green"><i class="bi bi-cash-stack"></i> Últimos Pagos</h5>
+            <ul class="list-group list-group-flush">
+                @foreach (var p in Model.Pagos)
+                {
+                    <li class="list-group-item d-flex justify-content-between">
+                        <div>
+                            <small class="text-muted d-block"><i class="bi bi-receipt"></i> @p.Codigo</small>
+                            <strong>@p.Estudiante?.Nombres @p.Estudiante?.Apellidos</strong><br/>
+                            <small>@p.Concepto</small>
+                        </div>
+                        <div class="text-end">
+                            <strong class="text-it-green">Bs. @p.Monto</strong><br/>
+                            @if (p.Estado == "Pagado") { <span class="badge bg-success">@p.Estado</span> }
+                            else if (p.Estado == "Pendiente") { <span class="badge bg-warning text-dark">@p.Estado</span> }
+                            else { <span class="badge bg-danger">@p.Estado</span> }
+                        </div>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,65 @@
+@model InstitutoTecnico.Models.Configuracion
+@{
+    ViewData["Title"] = "Nosotros";
+}
+
+<section class="hero-banner text-center" style="padding:80px 0;">
+    <div class="container">
+        <h1>Nosotros</h1>
+        <p class="lead">Conoce nuestra historia, misión y visión institucional</p>
+    </div>
+</section>
+
+<section class="container my-5">
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card p-4 mb-4">
+                <h2 class="section-title"><i class="bi bi-clock-history"></i> Historia</h2>
+                <p>@(Model?.Historia ?? "El Instituto Técnico 2 de Agosto fue fundado...")</p>
+            </div>
+            <div class="card p-4 mb-4">
+                <h3 class="text-it-green"><i class="bi bi-bullseye"></i> Misión</h3>
+                <p>@(Model?.Mision ?? "Formar técnicos superiores competentes...")</p>
+            </div>
+            <div class="card p-4 mb-4">
+                <h3 class="text-it-green"><i class="bi bi-eye"></i> Visión</h3>
+                <p>@(Model?.Vision ?? "Ser un instituto líder en educación técnica...")</p>
+            </div>
+            <div class="card p-4">
+                <h3 class="text-it-green"><i class="bi bi-flag"></i> Objetivos</h3>
+                <p>@(Model?.Objetivos ?? "Brindar formación técnica gratuita y de calidad...")</p>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card p-4 mb-4">
+                <h3 class="text-it-green"><i class="bi bi-person-badge"></i> Autoridades</h3>
+                <div>@(Model?.Autoridades != null ? Html.Raw(Model.Autoridades.Replace("\n", "<br/>")) : "Director y equipo directivo")</div>
+            </div>
+            <div class="card p-4 mb-4">
+                <h3 class="text-it-green"><i class="bi bi-stars"></i> Valores</h3>
+                <p>@(Model?.Valores ?? "Responsabilidad, Honestidad, Compromiso.")</p>
+            </div>
+            <div class="card p-4 bg-it-green text-white">
+                <h4><i class="bi bi-gift-fill"></i> Entrada GRATUITA</h4>
+                <p class="mb-2">No cobramos matrícula de ingreso. Comprometidos con la educación accesible.</p>
+                <a href="/Account/Register" class="btn btn-light fw-bold">Inscríbete</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="bg-white py-5">
+    <div class="container">
+        <h2 class="section-title center text-center">Galería Institucional</h2>
+        <div class="row g-3 mt-3">
+            <div class="col-md-3 col-6"><div class="card overflow-hidden"><img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=600" alt="Campus" class="card-img-top" style="height:180px;object-fit:cover;" /></div></div>
+            <div class="col-md-3 col-6"><div class="card overflow-hidden"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600" alt="Aula" class="card-img-top" style="height:180px;object-fit:cover;" /></div></div>
+            <div class="col-md-3 col-6"><div class="card overflow-hidden"><img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=600" alt="Laboratorio" class="card-img-top" style="height:180px;object-fit:cover;" /></div></div>
+            <div class="col-md-3 col-6"><div class="card overflow-hidden"><img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=600" alt="Estudiantes" class="card-img-top" style="height:180px;object-fit:cover;" /></div></div>
+            <div class="col-md-3 col-6"><div class="card overflow-hidden"><img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=600" alt="Actividades" class="card-img-top" style="height:180px;object-fit:cover;" /></div></div>
+            <div class="col-md-3 col-6"><div class="card overflow-hidden"><img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=600" alt="Graduación" class="card-img-top" style="height:180px;object-fit:cover;" /></div></div>
+            <div class="col-md-3 col-6"><div class="card overflow-hidden"><img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=600" alt="Biblioteca" class="card-img-top" style="height:180px;object-fit:cover;" /></div></div>
+            <div class="col-md-3 col-6"><div class="card overflow-hidden"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600" alt="Naturaleza" class="card-img-top" style="height:180px;object-fit:cover;" /></div></div>
+        </div>
+    </div>
+</section>

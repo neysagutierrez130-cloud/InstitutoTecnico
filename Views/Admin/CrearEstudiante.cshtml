@@ -1,0 +1,8 @@
+@model InstitutoTecnico.Models.Estudiante
+@{
+    ViewData["Title"] = "Nuevo Estudiante";
+    Layout = "_AdminLayout";
+    var carreras = ViewBag.Carreras as List<InstitutoTecnico.Models.Carrera> ?? new();
+}
+
+@await Html.PartialAsync("_EstudianteForm", Model, new ViewDataDictionary(ViewData) { ["Carreras"] = carreras, ["Action"] = "CrearEstudiante", ["Titulo"] = "Nuevo Estudiante" })

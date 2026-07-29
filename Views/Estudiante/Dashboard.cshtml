@@ -1,0 +1,109 @@
+@model InstitutoTecnico.Models.Estudiante
+@{
+    ViewData["Title"] = "Mi Panel";
+    var pagos = ViewBag.Pagos as List<InstitutoTecnico.Models.Pago> ?? new();
+}
+
+<section class="bg-it-green text-white py-4 mb-4">
+    <div class="container">
+        <h2 class="display-6 mb-1"><i class="bi bi-person-circle"></i> ¡Hola, @Model.Nombres!</h2>
+        <p class="mb-0 opacity-75">Bienvenido a tu panel del Instituto Técnico 2 de Agosto</p>
+    </div>
+</section>
+
+<section class="container my-4">
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-label">Carrera</div>
+                <h4 class="text-it-green mt-2">@Model.Carrera?.Nombre</h4>
+                <p class="small text-muted">@Model.Carrera?.TituloOtorgado</p>
+                <i class="bi bi-mortarboard stat-icon"></i>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-label">Estado de Inscripción</div>
+                <h4 class="mt-2">
+                    @if (Model.InscripcionAprobada)
+                    {
+                        <span class="badge bg-success"><i class="bi bi-check-circle"></i> Aprobada</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split"></i> En Revisión</span>
+                    }
+                </h4>
+                <p class="small text-muted">Desde @Model.FechaInscripcion.ToString("dd/MM/yyyy")</p>
+                <i class="bi bi-clipboard-check stat-icon"></i>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-label">Pagos Realizados</div>
+                <h4 class="text-it-green mt-2">@pagos.Count</h4>
+                <p class="small text-muted">Total: Bs. @pagos.Where(p => p.Estado == "Pagado").Sum(p => p.Monto).ToString("N2")</p>
+                <i class="bi bi-cash-coin stat-icon"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-lg-8">
+            <div class="card p-4 mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="text-it-green mb-0"><i class="bi bi-cash-stack"></i> Mis Pagos</h4>
+                    <a href="/Estudiante/Pagos" class="btn btn-sm btn-primary"><i class="bi bi-plus-circle"></i> Registrar Pago</a>
+                </div>
+                @if (pagos.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead><tr><th>Código</th><th>Concepto</th><th>Monto</th><th>Fecha</th><th>Estado</th><th class="text-center">Acción</th></tr></thead>
+                            <tbody>
+                            @foreach (var p in pagos)
+                            {
+                                <tr>
+                                    <td><code>@p.Codigo</code></td>
+                                    <td>@p.Concepto</td>
+                                    <td>Bs. @p.Monto</td>
+                                    <td>@p.Fecha.ToString("dd/MM/yyyy")</td>
+                                    <td>
+                                        @if (p.Estado == "Pagado") { <span class="badge bg-success">@p.Estado</span> }
+                                        else if (p.Estado == "Pendiente") { <span class="badge bg-warning text-dark">@p.Estado</span> }
+                                        else { <span class="badge bg-danger">@p.Estado</span> }
+                                    </td>
+                                    <td class="text-center">
+                                        <a href="/Estudiante/DescargarComprobante/@p.Id" target="_blank" class="btn btn-sm btn-outline-primary"><i class="bi bi-download"></i></a>
+                                    </td>
+                                </tr>
+                            }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-info"><i class="bi bi-info-circle"></i> Aún no has registrado pagos.</div>
+                }
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card p-4 mb-3">
+                <h5 class="text-it-green"><i class="bi bi-person-vcard"></i> Mi Perfil</h5>
+                <p class="mb-1"><strong>CI:</strong> @Model.CI</p>
+                <p class="mb-1"><strong>Nombre:</strong> @Model.Nombres @Model.Apellidos</p>
+                <p class="mb-1"><strong>Fecha Nac.:</strong> @Model.FechaNacimiento.ToString("dd/MM/yyyy")</p>
+                <p class="mb-1"><strong>Sexo:</strong> @Model.Sexo</p>
+                <p class="mb-1"><strong>Teléfono:</strong> @Model.Telefono</p>
+                <p class="mb-1"><strong>Dirección:</strong> @Model.Direccion</p>
+                <p class="mb-1"><strong>Email:</strong> @Model.Usuario?.Correo</p>
+                <a href="/Estudiante/Perfil" class="btn btn-outline-primary w-100 mt-2"><i class="bi bi-pencil"></i> Editar Perfil</a>
+            </div>
+            <div class="card p-4 bg-it-green text-white">
+                <h5><i class="bi bi-gift-fill"></i> ¡Sin Costo!</h5>
+                <p class="mb-0">La entrada al Instituto es totalmente gratuita.</p>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,42 @@
+@model InstitutoTecnico.Models.Estudiante
+@{
+    ViewData["Title"] = "Mi Perfil";
+    var carreras = ViewBag.Carreras as List<InstitutoTecnico.Models.Carrera> ?? new();
+}
+
+<section class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card p-4">
+                <h2 class="text-it-green"><i class="bi bi-person-fill"></i> Editar Mi Perfil</h2>
+                <form asp-action="Perfil" method="post">
+                    <input type="hidden" asp-for="Id" />
+                    <input type="hidden" asp-for="UsuarioId" />
+                    <input type="hidden" asp-for="CI" />
+                    <div class="row g-3 mt-2">
+                        <div class="col-md-6"><label class="form-label fw-bold">Nombres</label><input asp-for="Nombres" class="form-control" required /></div>
+                        <div class="col-md-6"><label class="form-label fw-bold">Apellidos</label><input asp-for="Apellidos" class="form-control" required /></div>
+                        <div class="col-md-6"><label class="form-label fw-bold">Fecha Nacimiento</label><input asp-for="FechaNacimiento" type="date" class="form-control" required /></div>
+                        <div class="col-md-6"><label class="form-label fw-bold">Sexo</label>
+                            <select asp-for="Sexo" class="form-select" required>
+                                <option value="Masculino">Masculino</option>
+                                <option value="Femenino">Femenino</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6"><label class="form-label fw-bold">Teléfono</label><input asp-for="Telefono" class="form-control" required /></div>
+                        <div class="col-md-6"><label class="form-label fw-bold">Carrera</label>
+                            <select asp-for="CarreraId" class="form-select" required>
+                                @foreach (var c in carreras) { <option value="@c.Id">@c.Nombre</option> }
+                            </select>
+                        </div>
+                        <div class="col-12"><label class="form-label fw-bold">Dirección</label><input asp-for="Direccion" class="form-control" required /></div>
+                    </div>
+                    <div class="mt-4 d-flex gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg"><i class="bi bi-save"></i> Guardar</button>
+                        <a href="/Estudiante/Dashboard" class="btn btn-secondary btn-lg">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,117 @@
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Instituto Técnico 2 de Agosto</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%230d6e3a' d='M8 0L0 4l8 4 8-4-8-4zM0 6v4l8 4 8-4V6L8 10 0 6z'/></svg>" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="gratuito-banner">
+        <i class="bi bi-gift-fill"></i> ¡La entrada al Instituto es TOTALMENTE GRATUITA!
+    </div>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm" style="background: linear-gradient(90deg, #0d6e3a, #1e8e4a);">
+            <div class="container">
+                <a class="navbar-brand fw-bold d-flex align-items-center" href="/">
+                    <img src="/images/logo.jpg" alt="Logo" style="height:40px; border-radius:50%; margin-right:10px;" />
+                    <span>IT 2 de Agosto Iscayachi</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="/Home/Index"><i class="bi bi-house"></i> Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/Home/Nosotros"><i class="bi bi-people"></i> Nosotros</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/Home/Carreras"><i class="bi bi-book"></i> Carreras</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/Home/Admisiones"><i class="bi bi-clipboard-check"></i> Admisiones</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/Account/Register"><i class="bi bi-pencil-square"></i> Registro</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/Estudiante/Pagos"><i class="bi bi-cash-coin"></i> Pagos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/Home/Noticias"><i class="bi bi-newspaper"></i> Noticias</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/Home/Contacto"><i class="bi bi-envelope"></i> Contacto</a></li>
+                    </ul>
+                    <ul class="navbar-nav">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            @if (User.IsInRole("Administrador"))
+                            {
+                                <li class="nav-item"><a class="nav-link" href="/Admin"><i class="bi bi-speedometer2"></i> Panel</a></li>
+                            }
+                            else if (User.IsInRole("Estudiante"))
+                            {
+                                <li class="nav-item"><a class="nav-link" href="/Estudiante/Dashboard"><i class="bi bi-person-circle"></i> Mi Panel</a></li>
+                            }
+                            <li class="nav-item ms-2">
+                                <a class="btn btn-light btn-sm fw-bold" href="/Account/Logout"><i class="bi bi-box-arrow-right"></i> Salir (@User.Identity!.Name)</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="btn btn-light btn-sm fw-bold" href="/Account/Login"><i class="bi bi-box-arrow-in-right"></i> Iniciar Sesión</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="container mt-3"><div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle-fill"></i> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div></div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="container mt-3"><div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle-fill"></i> @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div></div>
+    }
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer class="footer-section">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5><i class="bi bi-mortarboard-fill"></i> Instituto Técnico 2 de Agosto</h5>
+                    <p class="small opacity-75">Formando técnicos superiores competentes con valores y compromiso social. La entrada es TOTALMENTE GRATUITA.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Enlaces Rápidos</h5>
+                    <ul class="list-unstyled small">
+                        <li><a href="/Home/Carreras"><i class="bi bi-arrow-right"></i> Carreras</a></li>
+                        <li><a href="/Home/Admisiones"><i class="bi bi-arrow-right"></i> Admisiones</a></li>
+                        <li><a href="/Home/Noticias"><i class="bi bi-arrow-right"></i> Noticias</a></li>
+                        <li><a href="/Home/Contacto"><i class="bi bi-arrow-right"></i> Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contáctanos</h5>
+                    <p class="small mb-2"><i class="bi bi-geo-alt"></i> Alta Gracia, Iscayachi, Tarija</p>
+                    <p class="small mb-2"><i class="bi bi-telephone"></i> +591 72975420</p>
+                    <p class="small mb-2"><i class="bi bi-facebook"></i> <a href="https://www.facebook.com/share/1VVzeX25kd/" target="_blank" class="text-white text-decoration-none">Facebook Oficial</a></p>
+                </div>
+            </div>
+            <hr class="border-light opacity-25" />
+            <p class="text-center small mb-0 opacity-75">© @DateTime.UtcNow.Year Instituto Técnico 2 de Agosto. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
